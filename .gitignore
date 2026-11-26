@@ -1,0 +1,10 @@
+# dependências e build
+node_modules/
+dist/
+
+# configurações locais do editor/ferramentas
+.claude/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
