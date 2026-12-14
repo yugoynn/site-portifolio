@@ -998,7 +998,7 @@ button {
 .feature__orb {
   position: absolute;
   inset: 0;
-  animation: orbGrow 0.75s var(--ease) both;
+  animation: orbGrow 1.3s var(--ease) both;
 }
 /* na primeira vez, só anima quando o painel aparece na tela */
 .section__panel:not(.is-visible) .feature__orb,
@@ -1013,8 +1013,8 @@ button {
 .feature__orb .card__icon > * {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: drawLine 0.42s cubic-bezier(0.45, 0, 0.25, 1) forwards;
-  animation-delay: calc(0.25s + var(--i, 0) * 0.11s);
+  animation: drawLine 0.8s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation-delay: calc(0.4s + var(--i, 0) * 0.22s);
 }
 .feature__orb .card__icon > .card__icon-dot {
   stroke-dasharray: none;
