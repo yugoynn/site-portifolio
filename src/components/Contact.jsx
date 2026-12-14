@@ -23,7 +23,7 @@ export default function Contact() {
       <footer className="footer">
         <Logo size={22} />
         <span>
-          © {new Date().getFullYear()} {profile.firstName} {profile.lastName}
+          © {new Date().getFullYear()} {[profile.firstName, profile.lastName].filter(Boolean).join(' ')}
         </span>
         <a href="#top">Voltar ao topo ↑</a>
       </footer>

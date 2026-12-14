@@ -3,8 +3,8 @@
 // ============================================================
 
 export const profile = {
-  firstName: 'Seu',
-  lastName: 'Nome',
+  firstName: 'Yugo',
+  lastName: '',
   initials: 'SN',
   role: 'Portfólio pessoal',
   heroKicker: 'Minha versão',

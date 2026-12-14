@@ -58,7 +58,7 @@ export default function Hero({ progress }) {
           <div className="circle circle--small" />
           <div className="circle circle--ring" />
           {profile.heroImage ? (
-            <img className="hero__figure" src={profile.heroImage} alt={`${profile.firstName} ${profile.lastName}`} />
+            <img className="hero__figure" src={profile.heroImage} alt={[profile.firstName, profile.lastName].filter(Boolean).join(' ')} />
           ) : (
             <div className="hero__monogram" aria-hidden="true">
               <span className="hero__first">{profile.firstName}</span>
