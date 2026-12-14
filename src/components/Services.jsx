@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { services } from '../data'
 import Section from './Section'
 
@@ -30,30 +30,62 @@ const icons = {
   ),
 }
 
+const pad = (n) => String(n + 1).padStart(2, '0')
+const OUT_MS = 650
+
 // Um tópico por vez, grande, com 3 linhas embaixo que mostram qual está ativo.
 // A linha ativa vai enchendo e, quando completa, passa para o próximo (pausa com o mouse em cima).
+// Na troca, o tópico antigo sai e o novo entra por cima dele, na direção da navegação.
 export default function Services() {
-  const [active, setActive] = useState(0)
-  const s = services[active]
-  const next = () => setActive((a) => (a + 1) % services.length)
+  const [state, setState] = useState({ active: 0, prev: null, dir: 1 })
+  const { active, prev, dir } = state
+
+  const go = (i, d) =>
+    setState((st) => (i === st.active ? st : { active: i, prev: st.active, dir: d ?? (i > st.active ? 1 : -1) }))
+  const next = () => go((active + 1) % services.length, 1)
+
+  // tira o tópico que saiu depois que a animação de saída termina
+  useEffect(() => {
+    if (prev === null) return
+    const t = setTimeout(() => setState((st) => ({ ...st, prev: null })), OUT_MS)
+    return () => clearTimeout(t)
+  }, [prev, active])
+
+  const layers = prev === null ? [active] : [prev, active]
+  const phase = (i) => (i === active ? 'is-in' : 'is-out')
 
   const wide = (
-    <div className="feature reveal" style={{ '--d': '.35s' }}>
-      <div key={active} className="feature__stage fade-swap">
+    <div className="feature reveal" style={{ '--d': '.35s', '--dir': dir }}>
+      <div className="feature__stage">
         <div className="card__cover feature__cover">
-          <span className="card__index">{String(active + 1).padStart(2, '0')}</span>
-          <span className="card__circle">
-            {icons[s.icon] && (
-              <svg className="card__icon" viewBox="0 0 48 48" aria-hidden="true">
-                {icons[s.icon]}
-              </svg>
-            )}
-          </span>
+          {layers.map((i) => (
+            <div key={i} className={`feature__slide ${phase(i)}`} aria-hidden={i !== active}>
+              <span className="card__index">{pad(i)}</span>
+              <span className="feature__orb">
+                <span className="card__circle">
+                  {icons[services[i].icon] && (
+                    <svg className="card__icon" viewBox="0 0 48 48" aria-hidden="true">
+                      {icons[services[i].icon]}
+                    </svg>
+                  )}
+                </span>
+              </span>
+            </div>
+          ))}
+          <span key={`sheen-${active}`} className="feature__sheen" aria-hidden="true" />
         </div>
-        <div className="feature__info">
-          <p className="kicker kicker--accent" style={{ '--d': '.08s' }}>{s.tag}</p>
-          <h3 className="feature__title" style={{ '--d': '.16s' }}>{s.title}</h3>
-          <p className="feature__text" style={{ '--d': '.24s' }}>{s.text}</p>
+        <div className="feature__info" aria-live="polite">
+          {layers.map((i) => (
+            <div key={i} className={`feature__copy ${phase(i)}`} aria-hidden={i !== active}>
+              <span className="feature__mask">
+                <p className="kicker kicker--accent">{services[i].tag}</p>
+              </span>
+              <span className="feature__mask">
+                <h3 className="feature__title">{services[i].title}</h3>
+              </span>
+              <p className="feature__text">{services[i].text}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -63,8 +95,8 @@ export default function Services() {
             key={it.title}
             role="tab"
             aria-selected={i === active}
-            className={`feature__line ${i === active ? 'is-active' : ''} ${i < active ? 'is-done' : ''}`}
-            onClick={() => setActive(i)}
+            className={`feature__line ${i === active ? 'is-active' : ''}`}
+            onClick={() => go(i)}
           >
             <span className="feature__bar">
               <span
@@ -74,7 +106,7 @@ export default function Services() {
               />
             </span>
             <span className="feature__label">
-              <b>{String(i + 1).padStart(2, '0')}</b> {it.title}
+              <b>{pad(i)}</b> {it.title}
             </span>
           </button>
         ))}
