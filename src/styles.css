@@ -912,6 +912,23 @@ button {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #e8494f, #a52027);
   transition: transform 0.9s var(--ease);
+  display: grid;
+  place-items: center;
+}
+.card__icon {
+  width: 42%;
+  height: 42%;
+  fill: none;
+  stroke: #f6ecec;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 8px rgba(80, 10, 14, 0.45));
+  transition: transform 0.9s var(--ease);
+}
+.card__icon-dot {
+  fill: #f6ecec;
+  stroke: none;
 }
 .card:hover .card__cover {
   transform: translateY(-10px) rotate(-1deg);
@@ -930,6 +947,151 @@ button {
 .card__text {
   font-size: 12.5px;
   color: var(--muted);
+}
+
+/* ---------------- O que eu faço: um tópico por vez ---------------- */
+.section__wide {
+  grid-column: 1 / -1;
+  order: 3;
+}
+/* o numeral não empurra o conteúdo largo para baixo (fica por cima, alinhado ao título) */
+@media (min-width: 901px) {
+  .section__panel:has(.section__wide) .section__head {
+    height: 0;
+  }
+  .section__panel:has(.section__wide) .numeral {
+    margin-top: -40px;
+  }
+}
+/* tudo em cqw (largura do bloco) para manter as mesmas proporções em qualquer tela */
+.feature {
+  container-type: inline-size;
+}
+.feature__stage {
+  display: grid;
+  grid-template-columns: 35.6cqw 1fr;
+  gap: 6.7cqw;
+  align-items: center;
+}
+.feature__cover {
+  margin-bottom: 0;
+  aspect-ratio: 1;
+}
+.feature__cover .card__index {
+  font-size: max(1.3rem, 3.35cqw);
+  top: 1.9cqw;
+  left: 2.3cqw;
+}
+.feature__cover .card__circle {
+  width: 62%;
+  left: 19%;
+  top: 22%;
+}
+.feature:hover .feature__cover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 40px 60px -20px rgba(214, 58, 64, 0.35);
+}
+.feature:hover .card__circle {
+  transform: scale(1.1) translateY(-4%);
+}
+.feature__title {
+  font-family: var(--serif);
+  font-size: max(1.6rem, 4.7cqw);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 1cqw 0 1.7cqw;
+}
+.feature__text {
+  font-size: max(13px, 1.57cqw);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 42ch;
+}
+
+.feature__lines {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.9cqw;
+  margin-top: 10cqw;
+}
+.feature__line {
+  background: none;
+  border: 0;
+  padding: 10px 0 0;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+.feature__bar {
+  position: relative;
+  display: block;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.feature__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.feature__line.is-active .feature__fill {
+  animation: featureFill 7s linear forwards;
+}
+.feature:hover .feature__line.is-active .feature__fill {
+  animation-play-state: paused;
+}
+@keyframes featureFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+.feature__label {
+  display: block;
+  margin-top: 12px;
+  font-size: max(9.5px, 1.15cqw);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.4s var(--ease);
+}
+.feature__label b {
+  font-family: var(--serif);
+  font-size: 13px;
+  margin-right: 6px;
+  color: var(--red-soft);
+}
+.feature__line:hover .feature__label,
+.feature__line.is-active .feature__label {
+  color: var(--text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature__line.is-active .feature__fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 700px) {
+  .feature__stage {
+    grid-template-columns: 1fr;
+  }
+  .feature__cover {
+    max-width: 260px;
+  }
+  .feature__cover .card__index {
+    font-size: 1.6rem;
+    top: 14px;
+    left: 18px;
+  }
+  .feature__lines {
+    gap: 10px;
+  }
+  .feature__label {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
 }
 
 /* ---------------- Projetos ---------------- */

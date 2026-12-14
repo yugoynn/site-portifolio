@@ -3,8 +3,9 @@ import { decor as allDecor } from '../data'
 // Moldura comum das seções: numeral grande com textura + rótulo + título
 // `figure` (opcional): { src, alt } — imagem de estátua numa coluna própria
 // `figure.variant: 'stain'` — vira uma mancha de fundo cobrindo a lateral esquerda do card
+// `wide` (opcional): conteúdo que ocupa a largura inteira do painel, abaixo do título
 // Artes de linhas ao lado do card vêm de `decor` em data.js (pela id da seção)
-export default function Section({ id, number, kicker, title, side = 'left', children, aside, figure }) {
+export default function Section({ id, number, kicker, title, side = 'left', children, aside, figure, wide }) {
   const stain = figure?.variant === 'stain'
   const column = figure && !stain
   const decor = allDecor[id] || []
@@ -60,6 +61,7 @@ export default function Section({ id, number, kicker, title, side = 'left', chil
           <span className="rule reveal" style={{ '--d': '.3s' }} />
           {children}
         </div>
+        {wide && <div className="section__wide">{wide}</div>}
         {column && (
           <figure className="section__figure reveal" style={{ '--d': '.45s' }}>
             <span className="section__glow" aria-hidden="true" />

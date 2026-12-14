@@ -65,9 +65,24 @@ export const about = {
 
 // Seção "O que eu faço" — troque pelos seus itens quando decidir
 export const services = [
-  { tag: 'Área 01', title: 'Em breve', text: 'Descrição curta do que você faz nesta área.' },
-  { tag: 'Área 02', title: 'Em breve', text: 'Descrição curta do que você faz nesta área.' },
-  { tag: 'Área 03', title: 'Em breve', text: 'Descrição curta do que você faz nesta área.' },
+  {
+    icon: 'browser',
+    tag: 'Desenvolvimento',
+    title: 'Aplicação Web',
+    text: 'De landing pages e sites pessoais a lojas virtuais e sistemas completos. Código rápido, responsivo e pronto para crescer, com integração de IA quando ela realmente ajuda o seu negócio.',
+  },
+  {
+    icon: 'toggles',
+    tag: 'Interfaces',
+    title: 'UI/UX Design',
+    text: 'Interfaces claras e agradáveis, pensadas a partir de quem vai usar. Organizo o conteúdo, desenho telas e fluxos e testo a usabilidade para que cada clique faça sentido.',
+  },
+  {
+    icon: 'image',
+    tag: 'Identidade visual',
+    title: 'Design gráfico',
+    text: 'Logos, paletas, tipografia e peças gráficas que dão personalidade à marca. Uma identidade visual coerente, que fica na memória e funciona da tela ao impresso.',
+  },
 ]
 
 export const projects = [
