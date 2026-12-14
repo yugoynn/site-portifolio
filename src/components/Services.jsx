@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Children, cloneElement, useState } from 'react'
 import { services } from '../data'
 import Section from './Section'
 
@@ -31,61 +31,40 @@ const icons = {
 }
 
 const pad = (n) => String(n + 1).padStart(2, '0')
-const OUT_MS = 650
+
+// cada traço do ícone recebe pathLength=1 e um índice, para ser desenhado em sequência
+const drawn = (icon) =>
+  Children.toArray(icon.props.children).map((el, i) =>
+    cloneElement(el, { pathLength: 1, style: { '--i': i } })
+  )
 
 // Um tópico por vez, grande, com 3 linhas embaixo que mostram qual está ativo.
 // A linha ativa vai enchendo e, quando completa, passa para o próximo (pausa com o mouse em cima).
-// Na troca, o tópico antigo sai e o novo entra por cima dele, na direção da navegação.
+// Na troca, a bola nasce pequena e cresce enquanto o ícone é desenhado traço por traço.
 export default function Services() {
-  const [state, setState] = useState({ active: 0, prev: null, dir: 1 })
-  const { active, prev, dir } = state
-
-  const go = (i, d) =>
-    setState((st) => (i === st.active ? st : { active: i, prev: st.active, dir: d ?? (i > st.active ? 1 : -1) }))
-  const next = () => go((active + 1) % services.length, 1)
-
-  // tira o tópico que saiu depois que a animação de saída termina
-  useEffect(() => {
-    if (prev === null) return
-    const t = setTimeout(() => setState((st) => ({ ...st, prev: null })), OUT_MS)
-    return () => clearTimeout(t)
-  }, [prev, active])
-
-  const layers = prev === null ? [active] : [prev, active]
-  const phase = (i) => (i === active ? 'is-in' : 'is-out')
+  const [active, setActive] = useState(0)
+  const s = services[active]
+  const next = () => setActive((a) => (a + 1) % services.length)
 
   const wide = (
-    <div className="feature reveal" style={{ '--d': '.35s', '--dir': dir }}>
+    <div className="feature reveal" style={{ '--d': '.35s' }}>
       <div className="feature__stage">
         <div className="card__cover feature__cover">
-          {layers.map((i) => (
-            <div key={i} className={`feature__slide ${phase(i)}`} aria-hidden={i !== active}>
-              <span className="card__index">{pad(i)}</span>
-              <span className="feature__orb">
-                <span className="card__circle">
-                  {icons[services[i].icon] && (
-                    <svg className="card__icon" viewBox="0 0 48 48" aria-hidden="true">
-                      {icons[services[i].icon]}
-                    </svg>
-                  )}
-                </span>
-              </span>
-            </div>
-          ))}
-          <span key={`sheen-${active}`} className="feature__sheen" aria-hidden="true" />
+          <span className="card__index">{pad(active)}</span>
+          <span key={active} className="feature__orb">
+            <span className="card__circle">
+              {icons[s.icon] && (
+                <svg className="card__icon" viewBox="0 0 48 48" aria-hidden="true">
+                  {drawn(icons[s.icon])}
+                </svg>
+              )}
+            </span>
+          </span>
         </div>
-        <div className="feature__info" aria-live="polite">
-          {layers.map((i) => (
-            <div key={i} className={`feature__copy ${phase(i)}`} aria-hidden={i !== active}>
-              <span className="feature__mask">
-                <p className="kicker kicker--accent">{services[i].tag}</p>
-              </span>
-              <span className="feature__mask">
-                <h3 className="feature__title">{services[i].title}</h3>
-              </span>
-              <p className="feature__text">{services[i].text}</p>
-            </div>
-          ))}
+        <div key={active} className="feature__info fade-swap" aria-live="polite">
+          <p className="kicker kicker--accent" style={{ '--d': '.1s' }}>{s.tag}</p>
+          <h3 className="feature__title" style={{ '--d': '.18s' }}>{s.title}</h3>
+          <p className="feature__text" style={{ '--d': '.26s' }}>{s.text}</p>
         </div>
       </div>
 
@@ -96,7 +75,7 @@ export default function Services() {
             role="tab"
             aria-selected={i === active}
             className={`feature__line ${i === active ? 'is-active' : ''}`}
-            onClick={() => go(i)}
+            onClick={() => setActive(i)}
           >
             <span className="feature__bar">
               <span
