@@ -7,7 +7,10 @@ export default function Projects() {
       <ul className="project-list">
         {projects.map((p, i) => (
           <li key={i} className="project reveal" style={{ '--d': `${0.3 + i * 0.08}s` }}>
-            <a href="#">
+            <a
+              href={p.href || '#'}
+              {...(p.href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               <span className="project__num">{String(i + 1).padStart(2, '0')}</span>
               <span className="project__title">{p.title}</span>
               <span className="project__tag">{p.tag}</span>

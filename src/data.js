@@ -86,7 +86,7 @@ export const services = [
 ]
 
 export const projects = [
-  { tag: 'Projeto', title: 'Projeto um', year: '2026' },
+  { tag: 'Site', title: 'Record of Blasphemies', year: '2026', href: 'https://record-of-blasphemies.vercel.app/' },
   { tag: 'Projeto', title: 'Projeto dois', year: '2026' },
   { tag: 'Projeto', title: 'Projeto três', year: '2025' },
   { tag: 'Projeto', title: 'Projeto quatro', year: '2025' },
