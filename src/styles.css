@@ -1252,18 +1252,12 @@ button {
 .footer {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 16px;
   padding: 40px clamp(16px, 5vw, 72px) 50px;
   font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--muted);
-}
-.footer a {
-  margin-left: auto;
-  transition: color 0.3s;
-}
-.footer a:hover {
-  color: var(--red-soft);
 }
 
 /* ============================================================
